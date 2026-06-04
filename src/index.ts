@@ -2,6 +2,7 @@
 
 import path from 'path';
 import { promises as fs } from 'fs';
+import { fileURLToPath } from 'url';
 
 import icoEndec from 'ico-endec';
 import sharp from 'sharp';
@@ -94,7 +95,10 @@ export async function generateFavicons(
 }
 
 // CLI
-if (process.argv.length > 2) {
+if (
+  process.argv[1] &&
+  path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)
+) {
   const args = process.argv.slice(2);
   type Options = {
     input: string;
