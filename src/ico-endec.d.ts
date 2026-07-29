@@ -1,3 +1,3 @@
 declare module 'ico-endec' {
-  export function encode(buffer: Buffer): any;
+  export function encode(buffer: Buffer): Buffer;
 }
